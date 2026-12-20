@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gptenv/webhook-delivery-lab",
+  "title": "Webhook Delivery Lab",
+  "description": "Audit webhook duplicates, ordering and bounded retry plans.",
+  "version": "1.0.1",
+  "repository": {
+    "url": "https://github.com/gptenv/webhook-delivery-lab",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://webhook-delivery-lab.pages.dev/mcp"
+    }
+  ]
+}

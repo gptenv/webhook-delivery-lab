@@ -1,0 +1,5 @@
+import {pack} from '../core.mjs';
+const el=id=>document.getElementById(id);let result;
+el('input').value=JSON.stringify({events:[{id:'evt-1',type:'invoice.created',objectId:'inv-1',sequence:1,createdAt:'2026-12-20T10:00:00Z',payload:{id:'evt-1'}},{id:'evt-1',type:'invoice.created',objectId:'inv-1',sequence:1,createdAt:'2026-12-20T10:00:00Z',payload:{api_key:'sample-secret'}}],retryPolicy:{attempts:5,baseMs:1000}},null,2);
+el('preview').onclick=async()=>{try{const input=JSON.parse(el('input').value);result=await pack(input);el('output').textContent=JSON.stringify(result.report,null,2);el('download').disabled=false}catch(e){el('output').textContent=e.message;el('download').disabled=true}};
+el('download').onclick=()=>{const bytes=Uint8Array.from(atob(result.zipBase64),c=>c.charCodeAt(0));const url=URL.createObjectURL(new Blob([bytes],{type:'application/zip'}));const a=document.createElement('a');a.href=url;a.download='webhook-delivery-review.zip';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};

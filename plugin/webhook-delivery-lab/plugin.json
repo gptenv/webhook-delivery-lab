@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "webhook-delivery-lab",
+  "version": "1.0.0",
+  "description": "Review webhook deliveries.",
+  "author": {
+    "name": "gptenv"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/gptenv/webhook-delivery-lab",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Webhook Delivery Lab",
+        "shortDescription": "Audit webhook reliability",
+        "longDescription": "Inspect duplicates, ordering risks and retry plans.",
+        "developerName": "gptenv",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": "Review these webhook events.",
+        "logo": "./assets/icon.svg",
+        "composerIcon": "./assets/icon.svg"
+      }
+    }
+  }
+}
