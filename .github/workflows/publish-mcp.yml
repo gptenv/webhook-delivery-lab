@@ -27,5 +27,16 @@ jobs:
           tar xzf "$archive" mcp-publisher
       - name: Authenticate and publish
         run: |
+          set -euo pipefail
           ./mcp-publisher login github-oidc
-          ./mcp-publisher publish
+          if output=$(./mcp-publisher publish 2>&1); then
+            echo "$output"
+          else
+            echo "$output"
+            if echo "$output" | grep -q "version_already_exists"; then
+              echo "Version already published, treating as success."
+              exit 0
+            else
+              exit 1
+            fi
+          fi
